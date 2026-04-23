@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Hotels, Taxis, Hospitals & More | Temba Travel</title>
+  <meta name="description" content="Find hotels, apartments, taxis, hospitals, restaurants, money exchange, SIM cards, and shopping in Rwanda.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .service-card { cursor: pointer; border-radius: var(--radius); background: var(--white); border: 1px solid var(--border); overflow: hidden; transition: var(--transition); }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--green); }
+    .sc-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; }
+    .sc-body { padding: 18px; }
+    .sc-body h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .sc-body p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+    .sc-foot { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .sc-price { font-family: var(--font-head); font-size: 1.15rem; color: var(--green); font-weight: 700; }
+    .sc-price span { font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 400; }
+    .section-anchor { scroll-margin-top: 90px; }
+    .cat-divider { display: flex; align-items: center; gap: 14px; margin: 48px 0 24px; }
+    .cat-divider-icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .cat-divider h2 { font-size: 1.6rem; }
+    .cat-divider p { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-badge"><i class="fas fa-th"></i> All Services in Rwanda</div>
+    <h1>Everything You Need,<br>Right Here</h1>
+    <p>Hotels, transport, health, dining, finance, shopping and connectivity — all vetted for international visitors.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ── QUICK JUMP TABS ── -->
+  <div class="tab-bar section-sm" style="padding-bottom:0">
+    <a href="#hotels" class="tab"><i class="fas fa-hotel"></i> Hotels & Stay</a>
+    <a href="#taxi" class="tab"><i class="fas fa-taxi"></i> Transport</a>
+    <a href="#health" class="tab"><i class="fas fa-hospital"></i> Health</a>
+    <a href="#food" class="tab"><i class="fas fa-utensils"></i> Food & Drink</a>
+    <a href="#money" class="tab"><i class="fas fa-coins"></i> Finance</a>
+    <a href="#shopping" class="tab"><i class="fas fa-shopping-bag"></i> Shopping</a>
+    <a href="#sim" class="tab"><i class="fas fa-sim-card"></i> Connectivity</a>
+  </div>
+
+  <!-- ══════════ HOTELS ══════════ -->
+  <div id="hotels" class="section-anchor">
+    <div class="cat-divider">
+      <div class="cat-divider-icon" style="background:#e8f5e9"><i class="fas fa-hotel" style="color:#2e7d32"></i></div>
+      <div><h2>Hotels &amp; Apartments</h2><p>Licensed accommodation for every budget across Rwanda</p></div>
+    </div>
+    <div class="grid-auto">
+
+      <div class="service-card" onclick="bookItem('Kigali Marriott Hotel','From $180/night')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">
+          <i class="fas fa-hotel" style="color:#2e7d32;opacity:.55"></i>
+          <span class="badge badge-gold" style="position:absolute;top:12px;left:12px">5-Star</span>
+        </div>
+        <div class="sc-body">
+          <h3>Kigali Marriott Hotel</h3>
+          <p>Luxury hotel in the heart of Kigali with rooftop pool, spa, gym, and world-class dining. Perfect for business and leisure travelers.</p>
+          <div class="sc-foot"><div class="sc-price">$180 <span>/night</span></div><div class="stars">★★★★★ <span>(312)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Now</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('The Retreat Kigali','From $95/night')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#dcedc8,#c5e1a5)">
+          <i class="fas fa-bed" style="color:#33691e;opacity:.55"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">Boutique</span>
+        </div>
+        <div class="sc-body">
+          <h3>The Retreat Kigali</h3>
+          <p>Elegant boutique hotel with lush garden views, fine dining restaurant, and quiet neighborhood feel. Highly rated for service.</p>
+          <div class="sc-foot"><div class="sc-price">$95 <span>/night</span></div><div class="stars">★★★★★ <span>(184)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Now</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Kigali Serena Apartments','From $45/night')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#f1f8e9,#dcedc8)">
+          <i class="fas fa-building" style="color:#558b2f;opacity:.55"></i>
+          <span class="badge badge-light" style="position:absolute;top:12px;left:12px">Budget</span>
+        </div>
+        <div class="sc-body">
+          <h3>Kigali Serena Apartments</h3>
+          <p>Fully furnished apartments ideal for long stays. Full kitchen, fast Wi-Fi, secure parking, and a friendly concierge team.</p>
+          <div class="sc-foot"><div class="sc-price">$45 <span>/night</span></div><div class="stars">★★★★☆ <span>(98)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Now</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Bisate Eco Lodge','From $650/night')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e0f2f1,#b2dfdb)">
+          <i class="fas fa-campground" style="color:#00695c;opacity:.55"></i>
+          <span class="badge badge-gold" style="position:absolute;top:12px;left:12px">Eco Luxury</span>
+        </div>
+        <div class="sc-body">
+          <h3>Bisate Eco Lodge</h3>
+          <p>Stunning eco-lodge at the edge of Volcanoes National Park. Perfect base for gorilla trekking. All-inclusive package available.</p>
+          <div class="sc-foot"><div class="sc-price">$650 <span>/night</span></div><div class="stars">★★★★★ <span>(78)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ TAXI ══════════ -->
+  <div id="taxi" class="section-anchor">
+    <div class="cat-divider">
+      <div class="cat-divider-icon" style="background:#fff3e0"><i class="fas fa-taxi" style="color:#f57c00"></i></div>
+      <div><h2>Taxi &amp; Transport</h2><p>Safe, licensed transport options throughout Rwanda</p></div>
+    </div>
+    <div class="grid-auto">
+
+      <div class="service-card" onclick="bookItem('Temba Premium Taxi','From $8/trip')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">
+          <i class="fas fa-taxi" style="color:#f57c00;opacity:.55"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">24/7</span>
+        </div>
+        <div class="sc-body">
+          <h3>Temba Premium Taxi</h3>
+          <p>Licensed, English-speaking drivers. Airport transfers, city tours, long-distance travel. Air-conditioned vehicles.</p>
+          <div class="sc-foot"><div class="sc-price">$8 <span>/trip</span></div><div class="stars">★★★★★ <span>(520)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Now</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Kigali Moto Service','From $1/trip')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fff8e1,#ffecb3)">
+          <i class="fas fa-motorcycle" style="color:#f9a825;opacity:.55"></i>
+          <span class="badge badge-gold" style="position:absolute;top:12px;left:12px">Motorbike</span>
+        </div>
+        <div class="sc-body">
+          <h3>Kigali Moto Service</h3>
+          <p>Quick motorcycle taxis (motos) for short city trips. Helmets always provided. Very fast — beat Kigali traffic.</p>
+          <div class="sc-foot"><div class="sc-price">$1 <span>/trip</span></div><div class="stars">★★★★☆ <span>(890)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Now</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Rwanda Car Hire','From $60/day')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">
+          <i class="fas fa-car" style="color:#c62828;opacity:.55"></i>
+          <span class="badge badge-red" style="position:absolute;top:12px;left:12px">Self Drive</span>
+        </div>
+        <div class="sc-body">
+          <h3>Rwanda Car Hire</h3>
+          <p>Self-drive or with driver. 4WD vehicles available for national parks and rough terrain. International license accepted.</p>
+          <div class="sc-foot"><div class="sc-price">$60 <span>/day</span></div><div class="stars">★★★★★ <span>(143)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Now</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Kigali Airport Transfer','From $25')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">
+          <i class="fas fa-plane-arrival" style="color:#1565c0;opacity:.55"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">Airport</span>
+        </div>
+        <div class="sc-body">
+          <h3>Airport Transfer Service</h3>
+          <p>Meet &amp; greet at Kigali International Airport. Driver holds your name sign. Fixed rate, no surprises.</p>
+          <div class="sc-foot"><div class="sc-price">$25 <span>flat rate</span></div><div class="stars">★★★★★ <span>(267)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ HEALTH ══════════ -->
+  <div id="health" class="section-anchor">
+    <div class="cat-divider">
+      <div class="cat-divider-icon" style="background:#fce4ec"><i class="fas fa-hospital" style="color:#c62828"></i></div>
+      <div><h2>Hospitals &amp; Clinics</h2><p>Quality healthcare with English-speaking staff</p></div>
+    </div>
+    <div class="grid-auto">
+
+      <div class="service-card" onclick="bookItem('King Faisal Hospital','Consultation from $30')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">
+          <i class="fas fa-hospital" style="color:#c62828;opacity:.55"></i>
+          <span class="badge badge-red" style="position:absolute;top:12px;left:12px">International</span>
+        </div>
+        <div class="sc-body">
+          <h3>King Faisal Hospital</h3>
+          <p>Rwanda's top international hospital. 24/7 emergency, full ICU, English &amp; French staff. Accepts international insurance.</p>
+          <div class="sc-foot"><div class="sc-price">Consult <span>from $30</span></div><div class="stars">★★★★★ <span>(201)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Baho Clinic Kigali','Visit from $20')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fce4ec,#ffcdd2)">
+          <i class="fas fa-stethoscope" style="color:#e53935;opacity:.55"></i>
+          <span class="badge badge-light" style="position:absolute;top:12px;left:12px">Clinic</span>
+        </div>
+        <div class="sc-body">
+          <h3>Baho Clinic Kigali</h3>
+          <p>Modern private clinic with general practice, dentistry, lab services, and vaccinations. Appointment same day available.</p>
+          <div class="sc-foot"><div class="sc-price">Visit <span>from $20</span></div><div class="stars">★★★★☆ <span>(156)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Inyange Pharmacy','Always open')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">
+          <i class="fas fa-pills" style="color:#388e3c;opacity:.55"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">24h Pharmacy</span>
+        </div>
+        <div class="sc-body">
+          <h3>Inyange Pharmacy</h3>
+          <p>24-hour pharmacy with a wide range of medications. Accepts international prescriptions. English pharmacists on duty.</p>
+          <div class="sc-foot"><div class="sc-price">Always <span>open</span></div><div class="stars">★★★★☆ <span>(88)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Get Directions</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ FOOD ══════════ -->
+  <div id="food" class="section-anchor">
+    <div class="cat-divider">
+      <div class="cat-divider-icon" style="background:#fff8e1"><i class="fas fa-utensils" style="color:#b8860b"></i></div>
+      <div><h2>Restaurants &amp; Bars</h2><p>The best dining experiences in Kigali and beyond</p></div>
+    </div>
+    <div class="grid-auto">
+
+      <div class="service-card" onclick="bookItem('Repub Lounge','Mains from $12')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fff8e1,#ffecb3)">
+          <i class="fas fa-utensils" style="color:#b8860b;opacity:.55"></i>
+          <span class="badge badge-gold" style="position:absolute;top:12px;left:12px">Top Rated</span>
+        </div>
+        <div class="sc-body">
+          <h3>Repub Lounge</h3>
+          <p>Kigali's most beloved rooftop bar-restaurant. African fusion cuisine, cocktails, and live music every Friday and Saturday.</p>
+          <div class="sc-foot"><div class="sc-price">Mains <span>from $12</span></div><div class="stars">★★★★★ <span>(432)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Reserve Table</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Rwandan Kitchen','Mains from $6')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">
+          <i class="fas fa-drumstick-bite" style="color:#e65100;opacity:.55"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">Authentic</span>
+        </div>
+        <div class="sc-body">
+          <h3>Rwandan Kitchen</h3>
+          <p>Authentic Rwandan food — isombe, brochettes, grilled tilapia from Lake Kivu. A must for cultural food lovers.</p>
+          <div class="sc-foot"><div class="sc-price">Mains <span>from $6</span></div><div class="stars">★★★★★ <span>(267)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Reserve Table</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Question Coffee','Coffee from $3')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#efebe9,#d7ccc8)">
+          <i class="fas fa-coffee" style="color:#4e342e;opacity:.55"></i>
+          <span class="badge badge-gold" style="position:absolute;top:12px;left:12px">Best Coffee</span>
+        </div>
+        <div class="sc-body">
+          <h3>Question Coffee</h3>
+          <p>Best specialty Rwandan coffee in Kigali. Brunch menu, fresh pastries, and coworking-friendly atmosphere. Multiple locations.</p>
+          <div class="sc-foot"><div class="sc-price">Coffee <span>from $3</span></div><div class="stars">★★★★★ <span>(389)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Reserve Table</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Heaven Restaurant','Mains from $18')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e8eaf6,#c5cae9)">
+          <i class="fas fa-glass-cheers" style="color:#3949ab;opacity:.55"></i>
+          <span class="badge badge-gold" style="position:absolute;top:12px;left:12px">Fine Dining</span>
+        </div>
+        <div class="sc-body">
+          <h3>Heaven Restaurant</h3>
+          <p>Kigali's premier fine dining venue on the hilltop. Farm-to-table menu, panoramic views, and a world-class wine cellar.</p>
+          <div class="sc-foot"><div class="sc-price">Mains <span>from $18</span></div><div class="stars">★★★★★ <span>(198)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Reserve Table</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ MONEY ══════════ -->
+  <div id="money" class="section-anchor">
+    <div class="cat-divider">
+      <div class="cat-divider-icon" style="background:#e3f2fd"><i class="fas fa-coins" style="color:#1565c0"></i></div>
+      <div><h2>Finance &amp; Money Exchange</h2><p>Best rates for currency exchange and mobile money services</p></div>
+    </div>
+    <div class="grid-auto">
+
+      <div class="service-card" onclick="bookItem('Temba Forex Exchange','Zero commission')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">
+          <i class="fas fa-money-bill-wave" style="color:#1565c0;opacity:.55"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">Best Rate</span>
+        </div>
+        <div class="sc-body">
+          <h3>Temba Forex Exchange</h3>
+          <p>Competitive exchange rates with zero commission. USD, EUR, GBP, KES all accepted. Central Kigali location.</p>
+          <div class="sc-foot"><div class="sc-price">Zero <span>commission</span></div><div class="stars">★★★★★ <span>(201)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-map-marker-alt"></i> Get Directions</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('MTN MoMo Service','Small fees apply')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fff8e1,#ffecb3)">
+          <i class="fas fa-mobile-alt" style="color:#f9a825;opacity:.55"></i>
+          <span class="badge badge-gold" style="position:absolute;top:12px;left:12px">Mobile Money</span>
+        </div>
+        <div class="sc-body">
+          <h3>MTN MoMo Service</h3>
+          <p>Top up mobile money, pay bills, and send money anywhere in Rwanda instantly. Available at 1,000+ kiosks.</p>
+          <div class="sc-foot"><div class="sc-price">Service <span>fees apply</span></div><div class="stars">★★★★☆ <span>(145)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-map-marker-alt"></i> Find Kiosk</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ SHOPPING ══════════ -->
+  <div id="shopping" class="section-anchor">
+    <div class="cat-divider">
+      <div class="cat-divider-icon" style="background:#f3e5f5"><i class="fas fa-shopping-bag" style="color:#7b1fa2"></i></div>
+      <div><h2>Shopping &amp; Souvenirs</h2><p>Authentic Rwandan crafts, markets, and shopping malls</p></div>
+    </div>
+    <div class="grid-auto">
+
+      <div class="service-card" onclick="bookItem('Kimironko Market Tour','Free to browse')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)">
+          <i class="fas fa-store" style="color:#7b1fa2;opacity:.55"></i>
+          <span class="badge badge-light" style="position:absolute;top:12px;left:12px">Market</span>
+        </div>
+        <div class="sc-body">
+          <h3>Kimironko Market</h3>
+          <p>Kigali's biggest and most vibrant market. Fresh produce, African fabrics, crafts, and local goods at bargain prices.</p>
+          <div class="sc-foot"><div class="sc-price">Free <span>to browse</span></div><div class="stars">★★★★☆ <span>(312)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-map-marker-alt"></i> Get Directions</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Caplaki Craft Village','Items from $5')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">
+          <i class="fas fa-paint-brush" style="color:#c62828;opacity:.55"></i>
+          <span class="badge badge-red" style="position:absolute;top:12px;left:12px">Crafts</span>
+        </div>
+        <div class="sc-body">
+          <h3>Caplaki Craft Village</h3>
+          <p>Authentic Rwandan imigongo art, woven agaseke baskets, wooden carvings, and traditional jewelry. Perfect souvenirs.</p>
+          <div class="sc-foot"><div class="sc-price">Items <span>from $5</span></div><div class="stars">★★★★★ <span>(188)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-map-marker-alt"></i> Get Directions</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ SIM / INTERNET ══════════ -->
+  <div id="sim" class="section-anchor">
+    <div class="cat-divider">
+      <div class="cat-divider-icon" style="background:#e0f2f1"><i class="fas fa-sim-card" style="color:#00695c"></i></div>
+      <div><h2>SIM Cards &amp; Internet</h2><p>Stay connected throughout your Rwanda journey</p></div>
+    </div>
+    <div class="grid-auto">
+
+      <div class="service-card" onclick="bookItem('MTN Rwanda SIM Card','SIM from $2')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e0f2f1,#b2dfdb)">
+          <i class="fas fa-sim-card" style="color:#00695c;opacity:.55"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">Best Coverage</span>
+        </div>
+        <div class="sc-body">
+          <h3>MTN Rwanda SIM Card</h3>
+          <p>Best nationwide 4G/5G coverage. Unlimited data packages from 7 days to 30 days. Available at the airport on arrival.</p>
+          <div class="sc-foot"><div class="sc-price">SIM <span>from $2</span></div><div class="stars">★★★★☆ <span>(445)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Order Now</button>
+        </div>
+      </div>
+
+      <div class="service-card" onclick="bookItem('Airtel Rwanda SIM','SIM from $1')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">
+          <i class="fas fa-wifi" style="color:#1565c0;opacity:.55"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">4G/5G</span>
+        </div>
+        <div class="sc-body">
+          <h3>Airtel Rwanda SIM</h3>
+          <p>Great 4G coverage nationwide. Very affordable international call rates. Available at airport and all major towns.</p>
+          <div class="sc-foot"><div class="sc-price">SIM <span>from $1</span></div><div class="stars">★★★★☆ <span>(302)</span></div></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center"><i class="fas fa-calendar-check"></i> Order Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <div style="background:linear-gradient(135deg,var(--green-dark),var(--green));border-radius:var(--radius);padding:44px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;color:#fff;margin:48px 0">
+    <div>
+      <h2 style="color:#fff;font-size:1.8rem;margin-bottom:8px">Can't Find What You Need?</h2>
+      <p style="color:rgba(255,255,255,.8)">Our local team knows every corner of Rwanda. Contact us and we'll arrange it for you.</p>
+    </div>
+    <a href="contact.html" class="btn btn-white btn-lg"><i class="fas fa-phone"></i> Talk to Our Team</a>
+  </div>
+
+</div><!-- /container -->
+
+<script src="components.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

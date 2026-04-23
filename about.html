@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Temba Travel Agency | Rwanda's Premier Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 64px 0; }
+    .about-img-box { border-radius: var(--radius); overflow: hidden; background: linear-gradient(135deg,#e8f5e9,#c8e6c9); height: 380px; display: flex; align-items: center; justify-content: center; font-size: 6rem; color: var(--green); }
+    .about-text .section-label { margin-bottom: 14px; }
+    .about-text p { font-size: 14.5px; color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+    .team-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; transition: var(--transition); }
+    .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .team-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--green-light); margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 700; color: var(--green); font-family: var(--font-head); }
+    .team-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .team-card .role { font-size: 12.5px; color: var(--green); font-weight: 500; margin-bottom: 10px; }
+    .team-card p { font-size: 13px; color: var(--muted); }
+    .stat-banner { background: linear-gradient(135deg,var(--green-dark),var(--green)); border-radius: var(--radius); padding: 48px; display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; text-align: center; color: #fff; }
+    .stat-n { font-family: var(--font-head); font-size: 2.8rem; color: #f0c040; font-weight: 700; }
+    .stat-l { font-size: 13px; color: rgba(255,255,255,.75); text-transform: uppercase; letter-spacing: .5px; }
+    @media(max-width:768px){ .about-grid{ grid-template-columns:1fr; } .stat-banner{ grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-badge"><i class="fas fa-leaf"></i> Since 2008</div>
+    <h1>About Temba Travel Agency</h1>
+    <p>Born in Kigali, built for the world. Rwanda's most trusted all-in-one platform for international visitors.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- OUR STORY -->
+  <div class="about-grid">
+    <div class="about-img-box"><i class="fas fa-leaf"></i></div>
+    <div class="about-text">
+      <div class="section-label"><i class="fas fa-book-open"></i> Our Story</div>
+      <h2 class="section-title" style="margin-top:10px">Born in Kigali, Built for the World</h2>
+      <p>Founded in Kigali in 2008, Temba Travel began as a small tour operator connecting foreign visitors to Rwanda's extraordinary natural wonders — the mountain gorillas, the rolling thousand hills, and the remarkable story of a nation rebuilding itself.</p>
+      <p>Over 15 years we've grown into Rwanda's leading all-in-one services platform, serving thousands of international visitors each year. We don't just book tours — we help you navigate every aspect of life in Rwanda, from finding the right hospital when you're sick to locating the best nyama choma restaurant in Kigali.</p>
+      <p>Our team of 45 local experts speaks 8+ languages and is available 24 hours a day, from your very first inquiry to the moment you board your flight home.</p>
+      <a href="contact.html" class="btn btn-primary btn-lg" style="margin-top:8px"><i class="fas fa-envelope"></i> Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stat-banner">
+    <div><div class="stat-n">15+</div><div class="stat-l">Years Operating</div></div>
+    <div><div class="stat-n">5,000+</div><div class="stat-l">Happy Travelers</div></div>
+    <div><div class="stat-n">50+</div><div class="stat-l">Vetted Services</div></div>
+    <div><div class="stat-n">8</div><div class="stat-l">Languages Spoken</div></div>
+  </div>
+
+  <!-- VALUES -->
+  <section class="section">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="section-label"><i class="fas fa-heart"></i> Our Values</div>
+      <h2 class="section-title">What We Stand For</h2>
+    </div>
+    <div class="grid-3">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center">
+        <div style="width:60px;height:60px;background:var(--green-light);border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--green)"><i class="fas fa-heart"></i></div>
+        <h3 style="font-size:1.15rem;margin-bottom:10px">Community First</h3>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.7">Every booking supports local Rwandan businesses and families. We believe tourism should empower communities, not extract from them.</p>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center">
+        <div style="width:60px;height:60px;background:var(--gold-light);border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--gold)"><i class="fas fa-shield-alt"></i></div>
+        <h3 style="font-size:1.15rem;margin-bottom:10px">Safety &amp; Trust</h3>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.7">All listed services are vetted, licensed, and regularly reviewed by our team. We never list anything we wouldn't use ourselves.</p>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center">
+        <div style="width:60px;height:60px;background:#e0f2f1;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#00695c"><i class="fas fa-leaf"></i></div>
+        <h3 style="font-size:1.15rem;margin-bottom:10px">Sustainable Travel</h3>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.7">We protect Rwanda's ecosystems for future generations. Our gorilla trekking programs directly fund conservation efforts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section" style="padding-top:0">
+    <div style="margin-bottom:32px">
+      <div class="section-label"><i class="fas fa-users"></i> Our Team</div>
+      <h2 class="section-title">Meet the People Behind Temba</h2>
+    </div>
+    <div class="grid-4">
+      <div class="team-card">
+        <div class="team-avatar">JM</div>
+        <h3>Jean-Marie Nkusi</h3>
+        <div class="role">Founder & CEO</div>
+        <p style="font-size:13px;color:var(--muted)">15 years guiding visitors through Rwanda's wonders. Born in Musanze, near the gorillas.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">AK</div>
+        <h3>Amina Kalisa</h3>
+        <div class="role">Head of Operations</div>
+        <p style="font-size:13px;color:var(--muted)">Fluent in 5 languages. Ensures every booking runs smoothly from start to finish.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">PE</div>
+        <h3>Patrick Uwimana</h3>
+        <div class="role">Senior Tour Guide</div>
+        <p style="font-size:13px;color:var(--muted)">Certified gorilla trekking guide with 12 years of experience in Volcanoes NP.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">SM</div>
+        <h3>Sophie Muhire</h3>
+        <div class="role">Customer Experience</div>
+        <p style="font-size:13px;color:var(--muted)">Available 24/7 to ensure every traveler feels safe, supported, and delighted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section" style="padding-top:0;padding-bottom:0">
+    <div style="background:var(--green-pale);border:1px solid var(--border);border-radius:var(--radius);padding:36px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-bottom:60px">
+      <div><div class="section-label"><i class="fas fa-certificate"></i> Certified &amp; Licensed</div>
+      <h2 class="section-title" style="margin-top:10px">Trusted by Authorities</h2></div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;flex:1;justify-content:flex-end">
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 20px;text-align:center;min-width:130px">
+          <div style="font-size:1.5rem;color:var(--green);margin-bottom:6px"><i class="fas fa-award"></i></div>
+          <div style="font-size:12px;font-weight:500">RDB Certified</div>
+          <div style="font-size:11px;color:var(--muted)">Rwanda Development Board</div>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 20px;text-align:center;min-width:130px">
+          <div style="font-size:1.5rem;color:var(--gold);margin-bottom:6px"><i class="fas fa-star"></i></div>
+          <div style="font-size:12px;font-weight:500">TripAdvisor</div>
+          <div style="font-size:11px;color:var(--muted)">Travellers' Choice 2024</div>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 20px;text-align:center;min-width:130px">
+          <div style="font-size:1.5rem;color:#1565c0;margin-bottom:6px"><i class="fas fa-globe"></i></div>
+          <div style="font-size:12px;font-weight:500">IATA Member</div>
+          <div style="font-size:11px;color:var(--muted)">International Travel Association</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="components.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

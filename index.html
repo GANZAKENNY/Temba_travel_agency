@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temba Travel Agency — Your Gateway to Rwanda & East Africa</title>
+  <meta name="description" content="Hotels, taxis, hospitals, restaurants, tours and everything a traveler needs in Rwanda — all in one platform.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      background: linear-gradient(135deg, #0d2e10 0%, #1a5c2a 55%, #0f3d1a 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=1400&q=80') center/cover;
+      opacity: .18;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 15% 85%, rgba(184,134,11,.18) 0%, transparent 50%),
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,.04) 0%, transparent 50%);
+    }
+    .hero-inner {
+      position: relative; max-width: 1200px; margin: 0 auto;
+      padding: 80px 24px 60px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+    }
+    .hero-left { color: #fff; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(184,134,11,.25); border: 1px solid rgba(184,134,11,.4);
+      color: #f0c040; padding: 6px 14px; border-radius: 20px;
+      font-size: 11.5px; font-weight: 500; margin-bottom: 20px; letter-spacing: .3px;
+    }
+    .hero h1 { font-size: 3.2rem; line-height: 1.1; color: #fff; margin-bottom: 18px; }
+    .hero h1 em { font-style: normal; color: #f0c040; }
+    .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,.8); line-height: 1.7; margin-bottom: 30px; max-width: 460px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 28px; margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.12); }
+    .hero-stat-n { font-family: var(--font-head); font-size: 1.9rem; color: #f0c040; font-weight: 700; }
+    .hero-stat-l { font-size: 11px; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .5px; }
+
+    /* ── SEARCH BOX ── */
+    .search-box {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius); padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .search-box h3 { color: #fff; font-size: 1.15rem; margin-bottom: 18px; }
+    .search-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .s-field { display: flex; flex-direction: column; gap: 5px; }
+    .s-field label { color: rgba(255,255,255,.72); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+    .s-field select, .s-field input {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+      border-radius: var(--radius-sm); padding: 10px 12px; color: #fff;
+      font-size: 13.5px; font-family: var(--font-body);
+    }
+    .s-field select option { color: #000; background: #fff; }
+
+    /* ── QUICK ACCESS ── */
+    .quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 12px; }
+    .quick-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 12px;
+      text-align: center; cursor: pointer; transition: var(--transition);
+    }
+    .quick-card:hover { border-color: var(--green); background: var(--green-light); transform: translateY(-3px); box-shadow: var(--shadow); }
+    .quick-icon {
+      width: 50px; height: 50px; border-radius: 50%;
+      margin: 0 auto 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.35rem;
+    }
+    .quick-card h4 { font-size: 13px; font-weight: 500; color: var(--text); }
+    .quick-card p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* ── SERVICE CARDS ── */
+    .service-card { cursor: pointer; }
+    .sc-img {
+      height: 168px; display: flex; align-items: center; justify-content: center;
+      font-size: 3.2rem; position: relative;
+    }
+    .sc-body { padding: 18px; }
+    .sc-body h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .sc-body p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+    .sc-foot { display: flex; align-items: center; justify-content: space-between; }
+    .sc-price { font-family: var(--font-head); font-size: 1.2rem; color: var(--green); font-weight: 700; }
+    .sc-price span { font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 400; }
+
+    /* ── TESTIMONIALS ── */
+    .testi-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .testi-text { font-size: 14px; line-height: 1.7; color: var(--text); font-style: italic; margin-bottom: 18px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--green-light); display: flex; align-items: center;
+      justify-content: center; font-size: 14px; font-weight: 600; color: var(--green); flex-shrink: 0;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      border-radius: var(--radius); padding: 48px 40px;
+      display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+      color: #fff; margin: 40px 0;
+    }
+    .cta-banner h2 { color: #fff; font-size: 1.9rem; margin-bottom: 8px; }
+    .cta-banner p { color: rgba(255,255,255,.8); font-size: 14.5px; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter-wrap {
+      background: var(--green-pale); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 44px 40px; text-align: center; max-width: 600px; margin: 0 auto;
+    }
+    .newsletter-form { display: flex; gap: 10px; margin: 22px 0 14px; }
+    .newsletter-form input {
+      flex: 1; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px 14px; font-size: 14px; font-family: var(--font-body);
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 32px; padding-top: 50px; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero-stats { gap: 18px; }
+      .search-grid { grid-template-columns: 1fr; }
+      .cta-banner { grid-template-columns: 1fr; text-align: center; }
+      .newsletter-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- nav + footer injected by components.js -->
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><i class="fas fa-flag"></i> Rwanda's Premier Travel Platform</div>
+      <h1>Your Gateway to<br><em>Rwanda</em> &amp; East Africa</h1>
+      <p class="hero-sub">Hotels, taxis, hospitals, restaurants, tours, and everything a traveler needs — curated for foreigners visiting Kigali and beyond.</p>
+      <div class="hero-actions">
+        <a href="services.html" class="btn btn-primary btn-lg"><i class="fas fa-compass"></i> Explore Services</a>
+        <a href="tours.html" class="btn btn-ghost btn-lg"><i class="fas fa-binoculars"></i> View Tours</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-n">50+</div><div class="hero-stat-l">Services</div></div>
+        <div><div class="hero-stat-n">5,000+</div><div class="hero-stat-l">Travelers</div></div>
+        <div><div class="hero-stat-n">15+</div><div class="hero-stat-l">Years</div></div>
+        <div><div class="hero-stat-n">98%</div><div class="hero-stat-l">Satisfied</div></div>
+      </div>
+    </div>
+
+    <!-- Search Box -->
+    <div class="search-box">
+      <h3><i class="fas fa-search" style="color:#f0c040;margin-right:8px"></i>Find Services in Rwanda</h3>
+      <div class="search-grid">
+        <div class="s-field">
+          <label>Service Type</label>
+          <select>
+            <option>Hotels & Apartments</option>
+            <option>Taxi & Transport</option>
+            <option>Hospitals & Clinics</option>
+            <option>Restaurants & Bars</option>
+            <option>Tours & Activities</option>
+            <option>Money Exchange</option>
+            <option>Shopping</option>
+          </select>
+        </div>
+        <div class="s-field">
+          <label>Location</label>
+          <select>
+            <option>Kigali City</option>
+            <option>Musanze (Volcanoes)</option>
+            <option>Gisenyi (Rubavu)</option>
+            <option>Huye (Butare)</option>
+            <option>Nyungwe Forest</option>
+            <option>Akagera Park</option>
+          </select>
+        </div>
+        <div class="s-field">
+          <label>Date</label>
+          <input type="date">
+        </div>
+        <div class="s-field">
+          <label>Guests</label>
+          <select>
+            <option>1 Person</option>
+            <option>2 Persons</option>
+            <option>3–5 Persons</option>
+            <option>6+ Persons</option>
+          </select>
+        </div>
+      </div>
+      <a href="services.html" class="btn btn-gold" style="width:100%;justify-content:center">
+        <i class="fas fa-search"></i> Search Available Services
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUICK ACCESS ═══ -->
+<section class="section" style="padding-bottom:24px">
+  <div class="container">
+    <div style="margin-bottom:28px">
+      <div class="section-label"><i class="fas fa-bolt"></i> Quick Access</div>
+      <h2 class="section-title">Everything You Need in Rwanda</h2>
+      <p class="section-sub">Tap any category to instantly find services near you</p>
+    </div>
+    <div class="quick-grid">
+      <a href="services.html#hotels" class="quick-card">
+        <div class="quick-icon" style="background:#e8f5e9"><i class="fas fa-hotel" style="color:#2e7d32"></i></div>
+        <h4>Hotels</h4><p>& Apartments</p>
+      </a>
+      <a href="services.html#taxi" class="quick-card">
+        <div class="quick-icon" style="background:#fff3e0"><i class="fas fa-taxi" style="color:#f57c00"></i></div>
+        <h4>Taxis</h4><p>& Transport</p>
+      </a>
+      <a href="services.html#health" class="quick-card">
+        <div class="quick-icon" style="background:#fce4ec"><i class="fas fa-hospital" style="color:#c62828"></i></div>
+        <h4>Hospitals</h4><p>& Clinics</p>
+      </a>
+      <a href="services.html#food" class="quick-card">
+        <div class="quick-icon" style="background:#fff8e1"><i class="fas fa-utensils" style="color:#b8860b"></i></div>
+        <h4>Restaurants</h4><p>& Bars</p>
+      </a>
+      <a href="tours.html" class="quick-card">
+        <div class="quick-icon" style="background:#e8f5e9"><i class="fas fa-mountain" style="color:#1a5c2a"></i></div>
+        <h4>Tours</h4><p>& Safaris</p>
+      </a>
+      <a href="services.html#money" class="quick-card">
+        <div class="quick-icon" style="background:#e3f2fd"><i class="fas fa-coins" style="color:#1565c0"></i></div>
+        <h4>Money</h4><p>Exchange</p>
+      </a>
+      <a href="services.html#shopping" class="quick-card">
+        <div class="quick-icon" style="background:#f3e5f5"><i class="fas fa-shopping-bag" style="color:#7b1fa2"></i></div>
+        <h4>Shopping</h4><p>& Souvenirs</p>
+      </a>
+      <a href="services.html#sim" class="quick-card">
+        <div class="quick-icon" style="background:#e0f2f1"><i class="fas fa-sim-card" style="color:#00695c"></i></div>
+        <h4>SIM Cards</h4><p>& Internet</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ POPULAR SERVICES ═══ -->
+<section class="section">
+  <div class="container">
+    <div style="margin-bottom:32px">
+      <div class="section-label"><i class="fas fa-fire"></i> Popular Now</div>
+      <h2 class="section-title">Top-Rated Services</h2>
+      <p class="section-sub">Handpicked by our team and loved by travelers</p>
+    </div>
+    <div class="grid-auto">
+
+      <div class="card service-card" onclick="bookItem('Kigali Marriott Hotel','From $180/night')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">
+          <i class="fas fa-hotel" style="color:#2e7d32;opacity:.6"></i>
+          <span class="badge badge-gold" style="position:absolute;top:12px;left:12px">5-Star</span>
+        </div>
+        <div class="sc-body">
+          <h3>Kigali Marriott Hotel</h3>
+          <p>Luxury hotel in the heart of Kigali with rooftop pool, spa, and world-class dining.</p>
+          <div class="sc-foot">
+            <div class="sc-price">From $180 <span>/night</span></div>
+            <div class="stars">★★★★★ <span>(312)</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:12px">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+
+      <div class="card service-card" onclick="bookItem('Temba Premium Taxi','From $8/trip')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">
+          <i class="fas fa-taxi" style="color:#f57c00;opacity:.6"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">24/7</span>
+        </div>
+        <div class="sc-body">
+          <h3>Temba Premium Taxi</h3>
+          <p>Licensed, English-speaking drivers. Airport transfers, city tours, long-distance journeys.</p>
+          <div class="sc-foot">
+            <div class="sc-price">From $8 <span>/trip</span></div>
+            <div class="stars">★★★★★ <span>(520)</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:12px">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+
+      <div class="card service-card" onclick="bookItem('King Faisal Hospital','Consultation from $30')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">
+          <i class="fas fa-hospital" style="color:#c62828;opacity:.6"></i>
+          <span class="badge badge-red" style="position:absolute;top:12px;left:12px">International</span>
+        </div>
+        <div class="sc-body">
+          <h3>King Faisal Hospital</h3>
+          <p>Rwanda's top international hospital. 24/7 emergency care with English-speaking staff.</p>
+          <div class="sc-foot">
+            <div class="sc-price">Consult <span>from $30</span></div>
+            <div class="stars">★★★★★ <span>(201)</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:12px">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+
+      <div class="card service-card" onclick="bookItem('Repub Lounge','Mains from $12')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#fff8e1,#ffecb3)">
+          <i class="fas fa-utensils" style="color:#b8860b;opacity:.6"></i>
+          <span class="badge badge-gold" style="position:absolute;top:12px;left:12px">Top Rated</span>
+        </div>
+        <div class="sc-body">
+          <h3>Repub Lounge</h3>
+          <p>Kigali's most beloved rooftop bar-restaurant. African fusion cuisine & live music Fri–Sat.</p>
+          <div class="sc-foot">
+            <div class="sc-price">Mains <span>from $12</span></div>
+            <div class="stars">★★★★★ <span>(432)</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:12px">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+
+      <div class="card service-card" onclick="bookItem('Rwanda Gorilla Trekking','From $1,350/person')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7)">
+          <i class="fas fa-paw" style="color:#1a5c2a;opacity:.6"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">Best Seller</span>
+        </div>
+        <div class="sc-body">
+          <h3>Rwanda Gorilla Trekking</h3>
+          <p>3-day adventure in Volcanoes National Park. Track endangered mountain gorillas in the wild.</p>
+          <div class="sc-foot">
+            <div class="sc-price">From $1,350 <span>/person</span></div>
+            <div class="stars">★★★★★ <span>(389)</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:12px">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+
+      <div class="card service-card" onclick="bookItem('MTN Rwanda SIM Card','SIM from $2')">
+        <div class="sc-img" style="background:linear-gradient(135deg,#e0f2f1,#b2dfdb)">
+          <i class="fas fa-sim-card" style="color:#00695c;opacity:.6"></i>
+          <span class="badge badge-green" style="position:absolute;top:12px;left:12px">Best Coverage</span>
+        </div>
+        <div class="sc-body">
+          <h3>MTN Rwanda SIM Card</h3>
+          <p>Best data coverage nationwide. 7-day unlimited data packages available at the airport.</p>
+          <div class="sc-foot">
+            <div class="sc-price">SIM <span>from $2</span></div>
+            <div class="stars">★★★★☆ <span>(445)</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:12px">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="services.html" class="btn btn-outline btn-lg"><i class="fas fa-th"></i> View All 50+ Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY TEMBA ═══ -->
+<section class="section" style="background:var(--green-pale)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="section-label"><i class="fas fa-award"></i> Why Choose Us</div>
+      <h2 class="section-title">Rwanda's Most Trusted Platform</h2>
+      <p class="section-sub" style="margin:0 auto">Designed specifically for international visitors navigating Rwanda</p>
+    </div>
+    <div class="grid-4">
+      <div style="text-align:center;padding:28px 16px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border)">
+        <div style="width:56px;height:56px;background:var(--green-light);border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--green)"><i class="fas fa-shield-alt"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:8px">Vetted & Trusted</h3>
+        <p style="font-size:13px;color:var(--muted)">All services are licensed, reviewed and approved by our local experts</p>
+      </div>
+      <div style="text-align:center;padding:28px 16px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border)">
+        <div style="width:56px;height:56px;background:var(--gold-light);border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--gold)"><i class="fas fa-language"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:8px">8+ Languages</h3>
+        <p style="font-size:13px;color:var(--muted)">Our support team speaks your language, 24 hours a day</p>
+      </div>
+      <div style="text-align:center;padding:28px 16px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border)">
+        <div style="width:56px;height:56px;background:#fce4ec;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#c62828"><i class="fas fa-heart"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:8px">Community First</h3>
+        <p style="font-size:13px;color:var(--muted)">Every booking supports local Rwandan businesses and families</p>
+      </div>
+      <div style="text-align:center;padding:28px 16px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border)">
+        <div style="width:56px;height:56px;background:#e0f2f1;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#00695c"><i class="fas fa-leaf"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:8px">Sustainable</h3>
+        <p style="font-size:13px;color:var(--muted)">Committed to protecting Rwanda's ecosystems for future generations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="section">
+  <div class="container">
+    <div style="margin-bottom:32px">
+      <div class="section-label"><i class="fas fa-star"></i> Traveler Stories</div>
+      <h2 class="section-title">What Visitors Say</h2>
+    </div>
+    <div class="grid-3">
+      <div class="testi-card">
+        <div class="stars" style="margin-bottom:10px">★★★★★</div>
+        <p class="testi-text">"Temba arranged everything — from our hotel in Kigali to gorilla permits and a taxi to the airport. Absolutely seamless experience for first-time visitors to Rwanda."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SJ</div>
+          <div><div style="font-size:13.5px;font-weight:500">Sarah Johnson</div><div style="font-size:12px;color:var(--muted)">🇺🇸 United States</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars" style="margin-bottom:10px">★★★★★</div>
+        <p class="testi-text">"The restaurant recommendations were spot on! Found the best nyama choma spots in Kigali. The hospital referral service saved us when my partner needed urgent care."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MK</div>
+          <div><div style="font-size:13.5px;font-weight:500">Martin Klein</div><div style="font-size:12px;color:var(--muted)">🇩🇪 Germany</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars" style="margin-bottom:10px">★★★★★</div>
+        <p class="testi-text">"Booked a private apartment through Temba for 3 weeks. Clean, affordable, and they even arranged a dedicated driver for us. Will never use another platform!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AN</div>
+          <div><div style="font-size:13.5px;font-weight:500">Amara Nwosu</div><div style="font-size:12px;color:var(--muted)">🇳🇬 Nigeria</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BANNER ═══ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Ready to Explore Rwanda?</h2>
+        <p>Join thousands of travelers who trust Temba for a seamless, memorable African experience.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="tours.html" class="btn btn-white btn-lg"><i class="fas fa-compass"></i> Browse Tours</a>
+        <a href="contact.html" class="btn btn-ghost btn-lg"><i class="fas fa-phone"></i> Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="newsletter-wrap">
+      <div class="section-label" style="display:inline-flex"><i class="fas fa-envelope"></i> Newsletter</div>
+      <h2 class="section-title" style="margin-top:8px">Stay Inspired</h2>
+      <p style="color:var(--muted);font-size:14px">Travel tips, special offers, and African adventure inspiration — straight to your inbox.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Subscribe</button>
+      </form>
+      <p style="font-size:12px;color:var(--muted)">We respect your privacy. Unsubscribe at any time.</p>
+    </div>
+  </div>
+</section>
+
+<script src="components.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

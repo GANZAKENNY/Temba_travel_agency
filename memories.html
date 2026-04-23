@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Services — Photography & Videography | Temba Travel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .mem-hero {
+      background: linear-gradient(135deg,#0d2e10 0%,#1a5c2a 50%,#0f3d1a 100%);
+      min-height: 60vh; display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    .mem-hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=1400&q=80') center/cover;
+      opacity: .18;
+    }
+    .mem-hero-inner { position: relative; max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .mem-hero-text { color: #fff; }
+    .mem-hero-text h1 { font-size: 3rem; color: #fff; margin-bottom: 16px; }
+    .mem-hero-text p { color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.7; margin-bottom: 26px; }
+    .mem-pkg-box { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: var(--radius); padding: 28px; backdrop-filter: blur(12px); color: #fff; }
+    .mem-pkg-box h3 { color: #fff; font-size: 1.2rem; margin-bottom: 18px; }
+    .pkg-option { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); margin-bottom: 8px; border: 1px solid rgba(255,255,255,.15); }
+    .pkg-option:hover, .pkg-option.selected { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.4); }
+    .pkg-option-icon { width: 42px; height: 42px; background: rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .pkg-option-info h4 { color: #fff; font-size: 14px; margin-bottom: 2px; }
+    .pkg-option-info p { font-size: 12px; color: rgba(255,255,255,.7); margin: 0; }
+    .pkg-price { margin-left: auto; font-family: var(--font-head); font-size: 1.1rem; color: #f0c040; font-weight: 700; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 14px; }
+    .gallery-item { border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; aspect-ratio: 4/3; position: relative; transition: var(--transition); }
+    .gallery-item:hover { transform: scale(1.03); }
+    .gallery-item-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem; opacity: .5; }
+    .gallery-item-label { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+
+    .package-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: var(--transition); }
+    .package-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .package-card.featured { border: 2px solid var(--green); }
+    .package-icon { width: 60px; height: 60px; border-radius: 50%; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+    .package-price { font-family: var(--font-head); font-size: 2rem; color: var(--green); font-weight: 700; margin: 12px 0; }
+    .package-price small { font-size: 13px; color: var(--muted); font-family: var(--font-body); font-weight: 400; }
+    .package-features { list-style: none; margin: 16px 0 20px; }
+    .package-features li { font-size: 13.5px; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+    .package-features li:last-child { border-bottom: none; }
+    .package-features li i { color: var(--green); font-size: 12px; }
+
+    @media(max-width:768px){ .mem-hero-inner{ grid-template-columns:1fr; } .mem-hero-text h1{ font-size:2rem; } }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="mem-hero">
+  <div class="mem-hero-bg"></div>
+  <div class="mem-hero-inner">
+    <div class="mem-hero-text">
+      <div class="page-hero-badge" style="display:inline-flex;margin-bottom:18px"><i class="fas fa-camera"></i> Professional Memory Services</div>
+      <h1>Capture Your African Adventure</h1>
+      <p>Professional photography and videography services to preserve the most magical moments of your Rwanda journey — forever.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#packages" class="btn btn-primary btn-lg"><i class="fas fa-camera"></i> Book a Photographer</a>
+        <a href="#gallery" class="btn btn-ghost btn-lg"><i class="fas fa-images"></i> View Gallery</a>
+      </div>
+    </div>
+    <div class="mem-pkg-box">
+      <h3><i class="fas fa-bolt" style="color:#f0c040;margin-right:8px"></i> Quick Book a Package</h3>
+      <div class="pkg-option selected" onclick="selectPkg(this)">
+        <div class="pkg-option-icon"><i class="fas fa-camera"></i></div>
+        <div class="pkg-option-info"><h4>Half-Day Shoot</h4><p>4 hours, 100+ edited photos</p></div>
+        <div class="pkg-price">$180</div>
+      </div>
+      <div class="pkg-option" onclick="selectPkg(this)">
+        <div class="pkg-option-icon"><i class="fas fa-video"></i></div>
+        <div class="pkg-option-info"><h4>Full-Day + Video</h4><p>8 hours, photos + short film</p></div>
+        <div class="pkg-price">$380</div>
+      </div>
+      <div class="pkg-option" onclick="selectPkg(this)">
+        <div class="pkg-option-icon"><i class="fas fa-film"></i></div>
+        <div class="pkg-option-info"><h4>Gorilla Trekking Film</h4><p>Documentary style, 2-3 min film</p></div>
+        <div class="pkg-price">$550</div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:14px" onclick="bookItem('Memory Service Package','Selected package')">
+        <i class="fas fa-calendar-check"></i> Book Selected Package
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- WHAT WE OFFER -->
+  <section class="section">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="section-label"><i class="fas fa-star"></i> Our Services</div>
+      <h2 class="section-title">What We Capture</h2>
+      <p class="section-sub" style="margin:0 auto">From gorilla encounters to wedding elopements — every moment matters</p>
+    </div>
+    <div class="grid-4">
+      <div style="text-align:center;padding:24px 16px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border)">
+        <div style="font-size:2rem;color:var(--green);margin-bottom:12px"><i class="fas fa-paw"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:8px">Wildlife Photography</h3>
+        <p style="font-size:13px;color:var(--muted)">Professional wildlife shots during gorilla treks, safaris, and forest walks</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border)">
+        <div style="font-size:2rem;color:var(--gold);margin-bottom:12px"><i class="fas fa-city"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:8px">Travel Photography</h3>
+        <p style="font-size:13px;color:var(--muted)">Stunning portraits, landscapes, and city photography across Rwanda</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border)">
+        <div style="font-size:2rem;color:#c62828;margin-bottom:12px"><i class="fas fa-film"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:8px">Documentary Video</h3>
+        <p style="font-size:13px;color:var(--muted)">Cinematic short films that tell the story of your African adventure</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border)">
+        <div style="font-size:2rem;color:#1565c0;margin-bottom:12px"><i class="fas fa-drone"></i></div>
+        <h3 style="font-size:1.1rem;margin-bottom:8px">Drone Footage</h3>
+        <p style="font-size:13px;color:var(--muted)">Breathtaking aerial views of Rwanda's famous thousand hills and lakes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" style="padding-top:0" id="gallery">
+    <div style="margin-bottom:28px">
+      <div class="section-label"><i class="fas fa-images"></i> Portfolio</div>
+      <h2 class="section-title">Sample Gallery</h2>
+      <p class="section-sub">A taste of what our photographers capture in Rwanda every day</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1a5c2a,#2e7d32)">
+        <div class="gallery-item-bg"><i class="fas fa-paw"></i></div>
+        <span class="gallery-item-label">Gorilla Trek</span>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#0d2e10,#1a5c2a)">
+        <div class="gallery-item-bg"><i class="fas fa-tree"></i></div>
+        <span class="gallery-item-label">Nyungwe Forest</span>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#b8860b,#f9a825)">
+        <div class="gallery-item-bg"><i class="fas fa-elephant" style="font-size:2.5rem"></i></div>
+        <span class="gallery-item-label">Akagera Safari</span>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#006064,#00838f)">
+        <div class="gallery-item-bg"><i class="fas fa-water"></i></div>
+        <span class="gallery-item-label">Lake Kivu</span>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1565c0,#1976d2)">
+        <div class="gallery-item-bg"><i class="fas fa-city"></i></div>
+        <span class="gallery-item-label">Kigali Skyline</span>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#880e4f,#ad1457)">
+        <div class="gallery-item-bg"><i class="fas fa-drum"></i></div>
+        <span class="gallery-item-label">Cultural Dance</span>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#33691e,#558b2f)">
+        <div class="gallery-item-bg"><i class="fas fa-mountain"></i></div>
+        <span class="gallery-item-label">Virunga Volcanoes</span>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#4a148c,#6a1b9a)">
+        <div class="gallery-item-bg"><i class="fas fa-monkey" style="font-size:2.5rem"></i></div>
+        <span class="gallery-item-label">Golden Monkeys</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section" style="padding-top:0" id="packages">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="section-label"><i class="fas fa-tags"></i> Pricing</div>
+      <h2 class="section-title">Memory Packages</h2>
+      <p class="section-sub" style="margin:0 auto">All packages include fully edited, high-resolution files delivered within 48 hours</p>
+    </div>
+    <div class="grid-3">
+
+      <div class="package-card">
+        <div class="package-icon" style="background:var(--green-light)"><i class="fas fa-camera" style="color:var(--green)"></i></div>
+        <h3 style="font-size:1.2rem">Snapshot Package</h3>
+        <div class="package-price">$180 <small>/ session</small></div>
+        <ul class="package-features">
+          <li><i class="fas fa-check"></i> 4-hour photography session</li>
+          <li><i class="fas fa-check"></i> 100+ edited high-res photos</li>
+          <li><i class="fas fa-check"></i> Online gallery delivered in 48h</li>
+          <li><i class="fas fa-check"></i> 1 photographer</li>
+          <li><i class="fas fa-check"></i> Print-ready files included</li>
+        </ul>
+        <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="bookItem('Snapshot Memory Package','$180/session')">
+          <i class="fas fa-calendar-check"></i> Book Package
+        </button>
+      </div>
+
+      <div class="package-card featured">
+        <div style="background:var(--green);color:#fff;font-size:11px;font-weight:600;padding:4px 12px;border-radius:4px;display:inline-block;margin-bottom:12px">MOST POPULAR</div>
+        <div class="package-icon" style="background:var(--green-light)"><i class="fas fa-video" style="color:var(--green)"></i></div>
+        <h3 style="font-size:1.2rem">Story Package</h3>
+        <div class="package-price">$380 <small>/ session</small></div>
+        <ul class="package-features">
+          <li><i class="fas fa-check"></i> Full-day shoot (8 hours)</li>
+          <li><i class="fas fa-check"></i> 250+ edited photos</li>
+          <li><i class="fas fa-check"></i> 2-minute video highlight reel</li>
+          <li><i class="fas fa-check"></i> 1 photographer + 1 videographer</li>
+          <li><i class="fas fa-check"></i> Drone footage (where permitted)</li>
+          <li><i class="fas fa-check"></i> Online gallery + USB drive</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="bookItem('Story Memory Package','$380/session')">
+          <i class="fas fa-calendar-check"></i> Book Package
+        </button>
+      </div>
+
+      <div class="package-card">
+        <div class="package-icon" style="background:var(--gold-light)"><i class="fas fa-film" style="color:var(--gold)"></i></div>
+        <h3 style="font-size:1.2rem">Documentary Package</h3>
+        <div class="package-price">$650 <small>/ session</small></div>
+        <ul class="package-features">
+          <li><i class="fas fa-check"></i> 2-day full coverage</li>
+          <li><i class="fas fa-check"></i> 500+ edited photos</li>
+          <li><i class="fas fa-check"></i> 5-minute mini-documentary film</li>
+          <li><i class="fas fa-check"></i> Professional narration optional</li>
+          <li><i class="fas fa-check"></i> Drone aerial footage</li>
+          <li><i class="fas fa-check"></i> Edited for social media too</li>
+        </ul>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="bookItem('Documentary Memory Package','$650/session')">
+          <i class="fas fa-calendar-check"></i> Book Package
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <div style="background:var(--green-pale);border-radius:var(--radius);padding:44px;text-align:center;margin-bottom:60px">
+    <div style="font-size:2rem;color:var(--gold);margin-bottom:16px">★★★★★</div>
+    <p style="font-size:1.05rem;font-style:italic;color:var(--text);max-width:600px;margin:0 auto 20px;line-height:1.7">"The gorilla trekking photos from Temba's photographer are the most treasured images of my life. Absolutely professional, discreet, and the editing quality was extraordinary."</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--green)">EP</div>
+      <div style="text-align:left"><div style="font-size:14px;font-weight:500">Emma Patel</div><div style="font-size:12px;color:var(--muted)">🇬🇧 United Kingdom</div></div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script src="components.js"></script>
+<script src="main.js"></script>
+<script>
+  function selectPkg(el) {
+    document.querySelectorAll('.pkg-option').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+</script>
+</body>
+</html>

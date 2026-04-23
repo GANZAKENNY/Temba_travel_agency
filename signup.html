@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — Temba Travel Agency</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    .auth-wrap {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      padding: 40px 20px; position: relative; overflow: hidden;
+    }
+    .auth-wrap::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(184,134,11,.15) 0%, transparent 50%);
+    }
+    .auth-card {
+      position: relative; background: var(--white); border-radius: 16px;
+      padding: 40px; width: 100%; max-width: 480px; box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    .auth-logo { text-align: center; margin-bottom: 28px; }
+    .auth-logo .logo-icon { width: 52px; height: 52px; background: var(--green); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; }
+    .auth-logo h1 { font-size: 1.5rem; color: var(--green); }
+    .auth-logo p { font-size: 13px; color: var(--muted); }
+    .benefit { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    .benefit i { color: var(--green); font-size: 11px; }
+  </style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+      <h1>Create Account</h1>
+      <p>Join thousands of travelers discovering Rwanda</p>
+    </div>
+
+    <div style="background:var(--green-pale);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:20px">
+      <div class="benefit"><i class="fas fa-check"></i> Free to join — no credit card needed</div>
+      <div class="benefit"><i class="fas fa-check"></i> Manage all your bookings in one place</div>
+      <div class="benefit"><i class="fas fa-check"></i> Exclusive member discounts and offers</div>
+    </div>
+
+    <form id="signup-form" onsubmit="doSignup(event)">
+      <div class="form-grid">
+        <div class="form-group"><label>First Name *</label><input name="fname" placeholder="John" required></div>
+        <div class="form-group"><label>Last Name *</label><input name="lname" placeholder="Doe" required></div>
+        <div class="form-group form-full"><label>Email Address *</label><input type="email" name="email" placeholder="you@email.com" required></div>
+        <div class="form-group form-full"><label>Password *</label><input type="password" name="password" placeholder="Minimum 8 characters" required minlength="8"></div>
+        <div class="form-group"><label>Nationality</label><input name="nationality" placeholder="e.g. American"></div>
+        <div class="form-group"><label>Phone / WhatsApp</label><input name="phone" placeholder="+1 555 000 0000"></div>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:10px;margin:16px 0;font-size:13px;color:var(--muted)">
+        <input type="checkbox" id="agree" required style="margin-top:2px;flex-shrink:0">
+        <label for="agree">I agree to the <a href="terms.html" style="color:var(--green)">Terms of Service</a> and <a href="privacy.html" style="color:var(--green)">Privacy Policy</a></label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">
+        <i class="fas fa-user-plus"></i> Create My Account
+      </button>
+    </form>
+
+    <p style="text-align:center;font-size:13.5px;margin-top:18px;color:var(--muted)">
+      Already have an account? <a href="login.html" style="color:var(--green);font-weight:500">Sign in</a>
+    </p>
+    <p style="text-align:center;font-size:13px;margin-top:8px">
+      <a href="index.html" style="color:var(--muted)"><i class="fas fa-arrow-left" style="margin-right:4px"></i>Back to Home</a>
+    </p>
+  </div>
+</div>
+
+<script src="components.js"></script>
+<script src="main.js"></script>
+<script>
+  function doSignup(e) {
+    e.preventDefault();
+    const data = e.target;
+    const user = {
+      firstName: data.fname.value,
+      lastName: data.lname.value,
+      email: data.email.value,
+      nationality: data.nationality.value,
+    };
+    localStorage.setItem('temba_user', JSON.stringify(user));
+    showToast('Account created! Welcome to Temba Travel.', 'success');
+    setTimeout(() => window.location.href = 'index.html', 1200);
+  }
+</script>
+</body>
+</html>

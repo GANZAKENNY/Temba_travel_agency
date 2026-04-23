@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>East Africa Tours — Kenya, Tanzania, Uganda | Temba Travel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .country-hero { height: 280px; display: flex; align-items: center; justify-content: center; position: relative; border-radius: var(--radius); overflow: hidden; color: #fff; text-align: center; cursor: pointer; transition: var(--transition); }
+    .country-hero:hover { transform: scale(1.02); }
+    .country-hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+    .country-hero-content { position: relative; }
+    .country-hero-content h2 { font-size: 2rem; color: #fff; margin-bottom: 6px; }
+    .country-hero-content p { color: rgba(255,255,255,.85); font-size: 14px; }
+    .tour-row { display: flex; gap: 20px; align-items: flex-start; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 14px; transition: var(--transition); cursor: pointer; }
+    .tour-row:hover { box-shadow: var(--shadow-lg); border-color: var(--green); transform: translateX(4px); }
+    .tour-row-icon { width: 56px; height: 56px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .tour-row-body { flex: 1; }
+    .tour-row-body h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .tour-row-body p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .tour-row-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+    .tour-row-meta i { color: var(--green); margin-right: 3px; }
+    .tour-row-price { font-family: var(--font-head); font-size: 1.3rem; color: var(--green); font-weight: 700; text-align: right; flex-shrink: 0; }
+    .tour-row-price small { display: block; font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 400; }
+  </style>
+</head>
+<body>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-badge"><i class="fas fa-globe-africa"></i> Multi-Country Journeys</div>
+    <h1>East Africa Tours</h1>
+    <p>From the gorillas of Rwanda to the great migration of Kenya and the beaches of Zanzibar — let Temba take you across the continent.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- COUNTRIES -->
+  <section class="section">
+    <div style="margin-bottom:32px">
+      <div class="section-label"><i class="fas fa-map"></i> Destinations</div>
+      <h2 class="section-title">Countries We Cover</h2>
+    </div>
+    <div class="grid-3">
+      <div class="country-hero" style="background:linear-gradient(135deg,#1a5c2a,#2e7d32)">
+        <div class="country-hero-overlay"></div>
+        <div class="country-hero-content">
+          <div style="font-size:2.5rem;margin-bottom:8px">🇷🇼</div>
+          <h2>Rwanda</h2>
+          <p>Gorillas · Volcanoes · Lake Kivu</p>
+        </div>
+      </div>
+      <div class="country-hero" style="background:linear-gradient(135deg,#b8860b,#e65100)">
+        <div class="country-hero-overlay"></div>
+        <div class="country-hero-content">
+          <div style="font-size:2.5rem;margin-bottom:8px">🇰🇪</div>
+          <h2>Kenya</h2>
+          <p>Masai Mara · Amboseli · Nairobi</p>
+        </div>
+      </div>
+      <div class="country-hero" style="background:linear-gradient(135deg,#006064,#00838f)">
+        <div class="country-hero-overlay"></div>
+        <div class="country-hero-content">
+          <div style="font-size:2.5rem;margin-bottom:8px">🇹🇿</div>
+          <h2>Tanzania</h2>
+          <p>Serengeti · Zanzibar · Kilimanjaro</p>
+        </div>
+      </div>
+      <div class="country-hero" style="background:linear-gradient(135deg,#4a148c,#6a1b9a)">
+        <div class="country-hero-overlay"></div>
+        <div class="country-hero-content">
+          <div style="font-size:2.5rem;margin-bottom:8px">🇺🇬</div>
+          <h2>Uganda</h2>
+          <p>Bwindi · Queen Elizabeth · Murchison</p>
+        </div>
+      </div>
+      <div class="country-hero" style="background:linear-gradient(135deg,#1565c0,#1976d2)">
+        <div class="country-hero-overlay"></div>
+        <div class="country-hero-content">
+          <div style="font-size:2.5rem;margin-bottom:8px">🇪🇹</div>
+          <h2>Ethiopia</h2>
+          <p>Lalibela · Omo Valley · Danakil</p>
+        </div>
+      </div>
+      <div class="country-hero" style="background:linear-gradient(135deg,#880e4f,#ad1457)">
+        <div class="country-hero-overlay"></div>
+        <div class="country-hero-content">
+          <div style="font-size:2.5rem;margin-bottom:8px">🇲🇿</div>
+          <h2>Mozambique</h2>
+          <p>Bazaruto · Gorongosa · Maputo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED MULTI-COUNTRY PACKAGES -->
+  <section class="section" style="padding-top:0">
+    <div style="margin-bottom:28px">
+      <div class="section-label"><i class="fas fa-suitcase"></i> Multi-Country Packages</div>
+      <h2 class="section-title">East Africa Combo Tours</h2>
+      <p class="section-sub">The best way to experience multiple countries in one seamless journey</p>
+    </div>
+
+    <div class="tour-row" onclick="bookItem('Rwanda + Kenya Combo','$2,800 per person')">
+      <div class="tour-row-icon" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7)"><i class="fas fa-paw" style="color:#1a5c2a"></i></div>
+      <div class="tour-row-body">
+        <h3>Rwanda + Kenya Combo</h3>
+        <p>Gorilla trekking in Volcanoes NP then fly to Masai Mara for a classic big-five safari. Two bucket-list experiences in one trip.</p>
+        <div class="tour-row-meta">
+          <span><i class="fas fa-clock"></i>10 Days</span>
+          <span><i class="fas fa-users"></i>Private</span>
+          <span><i class="fas fa-flag"></i>Rwanda + Kenya</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+        <div class="tour-row-price">$2,800 <small>per person</small></div>
+        <button class="btn btn-primary btn-sm">Book Now</button>
+      </div>
+    </div>
+
+    <div class="tour-row" onclick="bookItem('Rwanda + Tanzania Beach','$2,400 per person')">
+      <div class="tour-row-icon" style="background:linear-gradient(135deg,#e0f2f1,#b2dfdb)"><i class="fas fa-umbrella-beach" style="color:#00695c"></i></div>
+      <div class="tour-row-body">
+        <h3>Rwanda + Zanzibar Beach</h3>
+        <p>Start with gorilla trekking in Rwanda then fly to Zanzibar for a 5-star beach escape. The perfect adventure + relaxation combo.</p>
+        <div class="tour-row-meta">
+          <span><i class="fas fa-clock"></i>8 Days</span>
+          <span><i class="fas fa-users"></i>Couples &amp; Families</span>
+          <span><i class="fas fa-flag"></i>Rwanda + Tanzania</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+        <div class="tour-row-price">$2,400 <small>per person</small></div>
+        <button class="btn btn-primary btn-sm">Book Now</button>
+      </div>
+    </div>
+
+    <div class="tour-row" onclick="bookItem('East Africa Grand Tour','$5,200 per person')">
+      <div class="tour-row-icon" style="background:linear-gradient(135deg,#fff8e1,#ffecb3)"><i class="fas fa-globe-africa" style="color:#b8860b"></i></div>
+      <div class="tour-row-body">
+        <h3>East Africa Grand Tour</h3>
+        <p>The ultimate 3-country expedition. Gorillas in Rwanda, migration in Kenya, and beach in Tanzania. The trip of a lifetime.</p>
+        <div class="tour-row-meta">
+          <span><i class="fas fa-clock"></i>15 Days</span>
+          <span><i class="fas fa-users"></i>Private Group</span>
+          <span><i class="fas fa-flag"></i>Rwanda + Kenya + Tanzania</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+        <div class="tour-row-price">$5,200 <small>per person</small></div>
+        <button class="btn btn-primary btn-sm">Book Now</button>
+      </div>
+    </div>
+
+    <div class="tour-row" onclick="bookItem('Uganda + Rwanda Primates','$3,100 per person')">
+      <div class="tour-row-icon" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)"><i class="fas fa-tree" style="color:#6a1b9a"></i></div>
+      <div class="tour-row-body">
+        <h3>Uganda + Rwanda Primate Tour</h3>
+        <p>Chimpanzee trekking in Uganda's Bwindi then cross to Rwanda for mountain gorillas. The ultimate African primate experience.</p>
+        <div class="tour-row-meta">
+          <span><i class="fas fa-clock"></i>9 Days</span>
+          <span><i class="fas fa-users"></i>Small Group (6 max)</span>
+          <span><i class="fas fa-flag"></i>Uganda + Rwanda</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+        <div class="tour-row-price">$3,100 <small>per person</small></div>
+        <button class="btn btn-primary btn-sm">Book Now</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+  <div style="background:linear-gradient(135deg,var(--green-dark),var(--green));border-radius:var(--radius);padding:44px;text-align:center;margin-bottom:60px;color:#fff">
+    <h2 style="color:#fff;font-size:1.9rem;margin-bottom:10px">Can't Find Your Dream Itinerary?</h2>
+    <p style="color:rgba(255,255,255,.82);margin-bottom:22px;max-width:500px;margin-left:auto;margin-right:auto">We custom-build any East Africa journey to your exact dates, budget, and interests. Contact our specialists today.</p>
+    <a href="contact.html" class="btn btn-white btn-lg"><i class="fas fa-paper-plane"></i> Request Custom Itinerary</a>
+  </div>
+
+</div>
+
+<script src="components.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

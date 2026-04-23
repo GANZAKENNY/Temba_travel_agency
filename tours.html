@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tours & Safaris — Gorilla Trekking, Wildlife & More | Temba Travel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .tour-card { border-radius: var(--radius); background: var(--white); border: 1px solid var(--border); overflow: hidden; transition: var(--transition); cursor: pointer; }
+    .tour-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .tour-img { height: 210px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; font-size: 3.5rem; }
+    .tour-body { padding: 20px; }
+    .tour-body h3 { font-size: 1.2rem; margin-bottom: 7px; }
+    .tour-body > p { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
+    .tour-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .tour-meta span { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+    .tour-meta i { color: var(--green); font-size: 11px; }
+    .tour-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+    .tour-price { font-family: var(--font-head); font-size: 1.5rem; color: var(--green); font-weight: 700; }
+    .tour-price small { font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 400; display: block; }
+    .includes-list { list-style: none; margin: 16px 0; }
+    .includes-list li { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 7px; padding: 4px 0; }
+    .includes-list li i { color: var(--green); font-size: 11px; }
+    .region-card { border-radius: var(--radius); overflow: hidden; position: relative; height: 200px; cursor: pointer; }
+    .region-card:hover .region-overlay { background: rgba(0,0,0,.5); }
+    .region-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.38); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; transition: var(--transition); }
+    .region-overlay h3 { font-size: 1.2rem; color: #fff; }
+    .region-overlay p { font-size: 12px; opacity: .85; }
+  </style>
+</head>
+<body>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-badge"><i class="fas fa-globe-africa"></i> 15+ Years of Expertise</div>
+    <h1>Tours &amp; Adventures</h1>
+    <p>Gorilla trekking, wildlife safaris, cultural experiences, lake escapes, and everything in between — let us show you the real Africa.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- FILTER TABS -->
+  <div class="tab-bar section-sm" style="padding-bottom:0" id="tour-tabs">
+    <button class="tab active" data-filter="all"><i class="fas fa-globe-africa"></i> All Tours</button>
+    <button class="tab" data-filter="gorilla"><i class="fas fa-paw"></i> Gorilla Trekking</button>
+    <button class="tab" data-filter="safari"><i class="fas fa-binoculars"></i> Safaris</button>
+    <button class="tab" data-filter="cultural"><i class="fas fa-landmark"></i> Cultural</button>
+    <button class="tab" data-filter="lake"><i class="fas fa-water"></i> Lake & Forest</button>
+    <button class="tab" data-filter="eastafrica"><i class="fas fa-map"></i> East Africa</button>
+  </div>
+
+  <!-- TOURS GRID -->
+  <div class="section">
+    <div class="grid-auto" id="tours-grid">
+
+      <!-- Gorilla 1 -->
+      <div class="tour-card" data-cat="gorilla" id="gorilla">
+        <div class="tour-img" style="background:linear-gradient(135deg,#1a5c2a,#2e7d32)">
+          <i class="fas fa-paw" style="color:rgba(255,255,255,.25)"></i>
+          <span class="badge badge-gold" style="position:absolute;top:14px;right:14px">Best Seller</span>
+          <div style="position:absolute;bottom:14px;left:14px;color:#fff">
+            <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Volcanoes NP · Rwanda</div>
+          </div>
+        </div>
+        <div class="tour-body">
+          <h3>Rwanda Gorilla Trekking</h3>
+          <p>A 3-day adventure into Volcanoes National Park to track the endangered mountain gorillas in their natural rainforest habitat. Life-changing.</p>
+          <div class="tour-meta">
+            <span><i class="fas fa-clock"></i>3 Days / 2 Nights</span>
+            <span><i class="fas fa-users"></i>Max 8 per group</span>
+            <span><i class="fas fa-map-marker-alt"></i>Musanze, Rwanda</span>
+            <span><i class="fas fa-calendar"></i>Year-round</span>
+          </div>
+          <ul class="includes-list">
+            <li><i class="fas fa-check"></i> Gorilla trekking permit included</li>
+            <li><i class="fas fa-check"></i> Professional local guide</li>
+            <li><i class="fas fa-check"></i> 2 nights lodge accommodation</li>
+            <li><i class="fas fa-check"></i> All meals &amp; transfers</li>
+          </ul>
+          <div class="tour-foot">
+            <div class="tour-price">$1,350 <small>per person</small></div>
+            <button class="btn btn-primary" onclick="bookItem('Rwanda Gorilla Trekking','$1,350 per person')"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gorilla 2 -->
+      <div class="tour-card" data-cat="gorilla">
+        <div class="tour-img" style="background:linear-gradient(135deg,#0d2e10,#1a5c2a)">
+          <i class="fas fa-binoculars" style="color:rgba(255,255,255,.25)"></i>
+          <span class="badge badge-green" style="position:absolute;top:14px;right:14px">Half Day</span>
+          <div style="position:absolute;bottom:14px;left:14px;color:#fff">
+            <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Volcanoes NP · Rwanda</div>
+          </div>
+        </div>
+        <div class="tour-body">
+          <h3>Golden Monkey Trek</h3>
+          <p>Track the rare and playful golden monkeys in the misty Virunga forests. A shorter, more accessible trek — equally magical.</p>
+          <div class="tour-meta">
+            <span><i class="fas fa-clock"></i>1 Day</span>
+            <span><i class="fas fa-users"></i>Any size</span>
+            <span><i class="fas fa-map-marker-alt"></i>Volcanoes NP</span>
+          </div>
+          <ul class="includes-list">
+            <li><i class="fas fa-check"></i> Monkey trekking permit</li>
+            <li><i class="fas fa-check"></i> Expert guide &amp; ranger</li>
+            <li><i class="fas fa-check"></i> Packed lunch</li>
+          </ul>
+          <div class="tour-foot">
+            <div class="tour-price">$650 <small>per person</small></div>
+            <button class="btn btn-primary" onclick="bookItem('Golden Monkey Trek','$650 per person')"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safari 1 -->
+      <div class="tour-card" data-cat="safari" id="safari">
+        <div class="tour-img" style="background:linear-gradient(135deg,#b8860b,#f9a825)">
+          <i class="fas fa-hippo" style="color:rgba(255,255,255,.25)"></i>
+          <span class="badge badge-red" style="position:absolute;top:14px;right:14px">Wildlife</span>
+          <div style="position:absolute;bottom:14px;left:14px;color:#fff">
+            <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Akagera NP · Rwanda</div>
+          </div>
+        </div>
+        <div class="tour-body">
+          <h3>Akagera National Park Safari</h3>
+          <p>2-day big-five safari in Rwanda's savanna park. Spot lions, elephants, giraffes, hippos, and the recently reintroduced black rhinos.</p>
+          <div class="tour-meta">
+            <span><i class="fas fa-clock"></i>2 Days / 1 Night</span>
+            <span><i class="fas fa-users"></i>Private / Group</span>
+            <span><i class="fas fa-map-marker-alt"></i>Eastern Rwanda</span>
+          </div>
+          <ul class="includes-list">
+            <li><i class="fas fa-check"></i> Game drives morning &amp; evening</li>
+            <li><i class="fas fa-check"></i> Boat safari on Lake Ihema</li>
+            <li><i class="fas fa-check"></i> Lodge accommodation</li>
+            <li><i class="fas fa-check"></i> Park entry fees</li>
+          </ul>
+          <div class="tour-foot">
+            <div class="tour-price">$480 <small>per person</small></div>
+            <button class="btn btn-primary" onclick="bookItem('Akagera Safari','$480 per person')"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cultural 1 -->
+      <div class="tour-card" data-cat="cultural" id="cultural">
+        <div class="tour-img" style="background:linear-gradient(135deg,#1565c0,#1976d2)">
+          <i class="fas fa-city" style="color:rgba(255,255,255,.25)"></i>
+          <span class="badge badge-light" style="position:absolute;top:14px;right:14px">City Tour</span>
+          <div style="position:absolute;bottom:14px;left:14px;color:#fff">
+            <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Kigali · Rwanda</div>
+          </div>
+        </div>
+        <div class="tour-body">
+          <h3>Kigali City Discovery Tour</h3>
+          <p>Discover Kigali's remarkable story — the Genocide Memorial, vibrant markets, local street food, and the city's stunning hilltop architecture.</p>
+          <div class="tour-meta">
+            <span><i class="fas fa-clock"></i>1 Day</span>
+            <span><i class="fas fa-users"></i>Any size</span>
+            <span><i class="fas fa-map-marker-alt"></i>Kigali</span>
+          </div>
+          <ul class="includes-list">
+            <li><i class="fas fa-check"></i> Kigali Genocide Memorial visit</li>
+            <li><i class="fas fa-check"></i> Local market walk</li>
+            <li><i class="fas fa-check"></i> Traditional lunch included</li>
+            <li><i class="fas fa-check"></i> English-speaking guide</li>
+          </ul>
+          <div class="tour-foot">
+            <div class="tour-price">$85 <small>per person</small></div>
+            <button class="btn btn-primary" onclick="bookItem('Kigali City Tour','$85 per person')"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cultural 2 -->
+      <div class="tour-card" data-cat="cultural">
+        <div class="tour-img" style="background:linear-gradient(135deg,#4a148c,#6a1b9a)">
+          <i class="fas fa-drum" style="color:rgba(255,255,255,.25)"></i>
+          <span class="badge badge-gold" style="position:absolute;top:14px;right:14px">Heritage</span>
+          <div style="position:absolute;bottom:14px;left:14px;color:#fff">
+            <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Butare · Rwanda</div>
+          </div>
+        </div>
+        <div class="tour-body">
+          <h3>Rwanda Cultural Village</h3>
+          <p>Experience traditional Rwandan life. Watch Intore dance performances, learn traditional cooking, and stay with a local family.</p>
+          <div class="tour-meta">
+            <span><i class="fas fa-clock"></i>2 Days / 1 Night</span>
+            <span><i class="fas fa-users"></i>Family friendly</span>
+            <span><i class="fas fa-map-marker-alt"></i>Huye (Butare)</span>
+          </div>
+          <ul class="includes-list">
+            <li><i class="fas fa-check"></i> Intore dance show</li>
+            <li><i class="fas fa-check"></i> Traditional cooking class</li>
+            <li><i class="fas fa-check"></i> National Museum visit</li>
+          </ul>
+          <div class="tour-foot">
+            <div class="tour-price">$180 <small>per person</small></div>
+            <button class="btn btn-primary" onclick="bookItem('Rwanda Cultural Village Tour','$180 per person')"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lake 1 -->
+      <div class="tour-card" data-cat="lake" id="kivu">
+        <div class="tour-img" style="background:linear-gradient(135deg,#006064,#00838f)">
+          <i class="fas fa-water" style="color:rgba(255,255,255,.25)"></i>
+          <span class="badge badge-green" style="position:absolute;top:14px;right:14px">Relax</span>
+          <div style="position:absolute;bottom:14px;left:14px;color:#fff">
+            <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Lake Kivu · Rwanda</div>
+          </div>
+        </div>
+        <div class="tour-body">
+          <h3>Lake Kivu Boat Tour</h3>
+          <p>Sail the crystal-clear waters of Lake Kivu. Island hopping, swimming, snorkeling, and a fresh tilapia lunch on the water.</p>
+          <div class="tour-meta">
+            <span><i class="fas fa-clock"></i>1 Day</span>
+            <span><i class="fas fa-users"></i>Any size</span>
+            <span><i class="fas fa-map-marker-alt"></i>Gisenyi / Kibuye</span>
+          </div>
+          <ul class="includes-list">
+            <li><i class="fas fa-check"></i> Private boat hire</li>
+            <li><i class="fas fa-check"></i> Island visit &amp; swimming</li>
+            <li><i class="fas fa-check"></i> Fresh fish lunch on board</li>
+          </ul>
+          <div class="tour-foot">
+            <div class="tour-price">$120 <small>per person</small></div>
+            <button class="btn btn-primary" onclick="bookItem('Lake Kivu Boat Tour','$120 per person')"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nyungwe -->
+      <div class="tour-card" data-cat="lake" id="nyungwe">
+        <div class="tour-img" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)">
+          <i class="fas fa-tree" style="color:rgba(255,255,255,.25)"></i>
+          <span class="badge badge-gold" style="position:absolute;top:14px;right:14px">Adventure</span>
+          <div style="position:absolute;bottom:14px;left:14px;color:#fff">
+            <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Nyungwe Forest · Rwanda</div>
+          </div>
+        </div>
+        <div class="tour-body">
+          <h3>Nyungwe Canopy Walk</h3>
+          <p>Walk the highest canopy walkway in Africa — 60 meters above the ancient rainforest floor, surrounded by mist and birdsong.</p>
+          <div class="tour-meta">
+            <span><i class="fas fa-clock"></i>1 Day</span>
+            <span><i class="fas fa-users"></i>Small group</span>
+            <span><i class="fas fa-map-marker-alt"></i>Nyungwe Forest</span>
+          </div>
+          <ul class="includes-list">
+            <li><i class="fas fa-check"></i> Canopy walk permit</li>
+            <li><i class="fas fa-check"></i> Forest chimpanzee trek option</li>
+            <li><i class="fas fa-check"></i> Park guide &amp; entry</li>
+          </ul>
+          <div class="tour-foot">
+            <div class="tour-price">$140 <small>per person</small></div>
+            <button class="btn btn-primary" onclick="bookItem('Nyungwe Canopy Walk','$140 per person')"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- East Africa -->
+      <div class="tour-card" data-cat="eastafrica">
+        <div class="tour-img" style="background:linear-gradient(135deg,#b8860b,#e65100)">
+          <i class="fas fa-globe-africa" style="color:rgba(255,255,255,.25)"></i>
+          <span class="badge badge-gold" style="position:absolute;top:14px;right:14px">Luxury</span>
+          <div style="position:absolute;bottom:14px;left:14px;color:#fff">
+            <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Masai Mara · Kenya</div>
+          </div>
+        </div>
+        <div class="tour-body">
+          <h3>Great Migration Safari</h3>
+          <p>Witness millions of wildebeest crossing the Mara River in Kenya's Masai Mara. One of the greatest wildlife spectacles on Earth.</p>
+          <div class="tour-meta">
+            <span><i class="fas fa-clock"></i>7 Days / 6 Nights</span>
+            <span><i class="fas fa-users"></i>Private</span>
+            <span><i class="fas fa-map-marker-alt"></i>Kenya</span>
+          </div>
+          <ul class="includes-list">
+            <li><i class="fas fa-check"></i> Luxury tented camp</li>
+            <li><i class="fas fa-check"></i> Daily game drives</li>
+            <li><i class="fas fa-check"></i> All meals &amp; flights</li>
+          </ul>
+          <div class="tour-foot">
+            <div class="tour-price">$3,200 <small>per person</small></div>
+            <button class="btn btn-primary" onclick="bookItem('Great Migration Safari','$3,200 per person')"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zanzibar -->
+      <div class="tour-card" data-cat="eastafrica">
+        <div class="tour-img" style="background:linear-gradient(135deg,#006064,#0097a7)">
+          <i class="fas fa-umbrella-beach" style="color:rgba(255,255,255,.25)"></i>
+          <span class="badge badge-gold" style="position:absolute;top:14px;right:14px">Beach</span>
+          <div style="position:absolute;bottom:14px;left:14px;color:#fff">
+            <div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Zanzibar · Tanzania</div>
+          </div>
+        </div>
+        <div class="tour-body">
+          <h3>Zanzibar Beach Escape</h3>
+          <p>5-star beach resort experience on Zanzibar's pristine white sand beaches. Spice tours, snorkeling, and Stone Town history.</p>
+          <div class="tour-meta">
+            <span><i class="fas fa-clock"></i>5 Days / 4 Nights</span>
+            <span><i class="fas fa-users"></i>Couples &amp; Families</span>
+            <span><i class="fas fa-map-marker-alt"></i>Zanzibar, Tanzania</span>
+          </div>
+          <ul class="includes-list">
+            <li><i class="fas fa-check"></i> 5-star beachfront hotel</li>
+            <li><i class="fas fa-check"></i> Spice island tour</li>
+            <li><i class="fas fa-check"></i> All transfers included</li>
+          </ul>
+          <div class="tour-foot">
+            <div class="tour-price">$1,620 <small>per person</small></div>
+            <button class="btn btn-primary" onclick="bookItem('Zanzibar Beach Escape','$1,620 per person')"><i class="fas fa-calendar-check"></i> Book</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EXPLORE BY REGION -->
+  <section class="section" style="padding-top:0">
+    <div style="margin-bottom:28px">
+      <div class="section-label"><i class="fas fa-map-marked-alt"></i> Regions</div>
+      <h2 class="section-title">Explore Rwanda by Region</h2>
+    </div>
+    <div class="grid-auto">
+      <div class="region-card" style="background:linear-gradient(135deg,#1a5c2a,#2e7d32)">
+        <div class="region-overlay"><h3>Kigali</h3><p>City tours, dining, culture</p></div>
+      </div>
+      <div class="region-card" style="background:linear-gradient(135deg,#0d2e10,#1a5c2a)">
+        <div class="region-overlay"><h3>Volcanoes NP</h3><p>Gorilla trekking, golden monkeys</p></div>
+      </div>
+      <div class="region-card" style="background:linear-gradient(135deg,#b8860b,#f9a825)">
+        <div class="region-overlay"><h3>Akagera NP</h3><p>Big five safaris, bird watching</p></div>
+      </div>
+      <div class="region-card" style="background:linear-gradient(135deg,#006064,#00838f)">
+        <div class="region-overlay"><h3>Lake Kivu</h3><p>Boat tours, beach resorts</p></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<script src="components.js"></script>
+<script src="main.js"></script>
+<script>
+  document.querySelectorAll('#tour-tabs .tab').forEach(tab => {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('#tour-tabs .tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      document.querySelectorAll('#tours-grid .tour-card').forEach(card => {
+        card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
